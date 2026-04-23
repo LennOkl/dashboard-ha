@@ -1,0 +1,130 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+  margin: 0;
+  -webkit-user-select: none; /* stoppa dubbelklickmarkering */
+  -ms-user-select: none; /* stoppa dragmarkering */
+  -webkit-touch-callout: none; /* stoppar copy/select/translate o långtrycksmenyer */
+  touch-action: manipulation; /* Förhindra oavsiktliga gestures */
+}
+
+.section h2 {
+  color: #fff;
+}
+
+/* Innehåll */
+#dashboard { /* Gör #dashboard till GRID (för sections) */
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+/* Device radlayout */ 
+
+.device {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #252525;
+  color: #eaeaea;
+
+  padding: 8px 12px;
+  border-radius: 8px;
+
+  gap: 10px;
+
+  flex-wrap: wrap; /* Tillåt radbrytning korrekt */
+} 
+
+.device {
+    display: grid;
+    grid-template-columns: 1fr auto; /* 🔥 vänster + höger */
+    align-items: center;
+
+    background: #252525;
+    padding: 8px 12px;
+    border-radius: 8px;
+
+    gap: 10px;
+}
+
+.device {
+    display: block;
+}
+
+.deviceName {
+    display: inline;
+}
+/*
+.deviceRight {
+    display: inline;
+} */
+
+.deviceGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.deviceName {
+    font-weight: bold;
+}
+
+.deviceRight {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    white-space: nowrap;
+}
+
+.deviceRight input[type="range"] {
+    width: 120px;
+    flex: 0 0 auto;
+}
+
+/* Sensor layout */
+.sensorValues {
+  display: flex;
+  gap: 15px;
+}
+
+.sensorValue {
+  font-size: 1.2em;
+  color: #6ec1ff;
+}
+
+.device.light.on,
+.device.switch.on {
+  background: #c77e17; /* lampa tänd / swich på */
+}
+
+.device.light.off,
+.device.switch.off {
+  background: #252525;
+  opacity: 0.7;
+}
+
+.section {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+
+
+.device {
+    outline: 3px solid red !important;
+}
+
+.deviceRight {
+    background: yellow !important;
+}
+
+.deviceName {
+    background: blue !important;
+}

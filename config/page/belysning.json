@@ -1,0 +1,109 @@
+{
+  "ui": {
+    "showHeader": true
+  },
+  "features": {
+    "useHA": true
+  },
+
+  "sections": {
+
+    "Matrum": [
+
+      {
+        "type": "dimmer",
+        "name": "Golvlampan",
+        "entities": [
+          "light.shellydimmer2_c45bbe472e41"
+        ]
+      },
+
+      {
+        "type": "dimmer",
+        "name": "Stenen",
+        "entities": [
+          "light.shellydimmer2_98cdac0d0356"
+        ]
+      }
+      
+    ],
+
+    "Kök": [
+
+      {
+        "type": "dimmer",
+        "name": "Taklampan",
+        "entities": [
+          "light.shellydimmer2_485519f3760e"
+        ]
+      }
+      
+    ],
+
+    "TV-rum": [
+
+      {
+        "type": "switch",
+        "name": "Hörnblomman",
+        "entities": [
+          "switch.mini1g3"
+        ]
+      },
+
+      {
+        "type": "switch",
+        "name": "Läslampan",
+        "entities": [
+          "switch.shelly1mini_6055f998925c"
+        ]
+      }
+      
+    ],
+
+
+    "Hall vån 1": [
+
+      {
+        "type": "dimmer",
+        "name": "Vägglampan",
+        "entities": [
+          "light.shellydimmer2_c45bbe469cfd"
+        ]
+      }
+      
+    ],
+
+    "Hall vån 2": [
+
+      {
+        "type": "dimmer",
+        "name": "Strindberglampan",
+        "entities": [
+          "light.shellydimmer2_94b97e16d412"
+        ]
+      }
+      
+    ],
+
+    "Badrum": [
+
+      {
+        "type": "switch",
+        "name": "Akvariebelysning",
+        "entities": [
+          "switch.akvariebelysning_uttag_1"
+        ]
+      },
+      {
+        "type": "switch",
+        "name": "Spotlight",
+        "entities": [
+          "switch.shellyplus1pm_d4d4daeb08f0"
+        ]
+      }
+      
+    ]
+
+  }
+
+}

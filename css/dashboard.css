@@ -1,0 +1,399 @@
+
+body{
+font-family:Arial;
+background:#111;
+color:white;
+margin:0;
+user-select:none; /* stoppa textmarkering */
+/*-webkit-user-select:none;  stoppa dubbelklickmarkering */
+-ms-user-select:none; /* stoppa dragmarkering */
+-webkit-touch-callout:none; /* stoppar copy/select/translate o långtrycksmenyer */
+touch-action:manipulation; /* Förhindra oavsiktliga gestures */
+}
+
+#dashboard{
+    display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:15px;
+max-width:1100px;
+margin:auto;
+padding:15px;
+}
+
+/* SECTION all output sker hit */
+.section{
+border-radius:10px;
+padding:12px;
+background-color:rgb(101, 128, 120);
+}
+.section h2{
+font-size:22px;
+margin-top:0;
+}
+
+/* högerställd andrarad vid radbrytning */
+.controls{
+display:flex;
+align-items:center;
+gap:8px;
+margin-left:auto;
+flex-wrap:nowrap;
+flex:0 0 auto;
+}
+
+.device{
+display:flex;
+align-items:center;
+flex-wrap:wrap;
+gap:8px;
+padding:3px 6px;   /* ← lite luft runt innehållet */
+border-bottom:1px solid #1a1a1a; /* subtil radseparation */
+/* inga lampkontroller kan markeras */
+user-select:none;
+-webkit-user-select:none;
+}
+
+.deviceName{
+/* flex:1; */
+flex:1 1 auto;
+min-width:0;
+font-weight:bold;
+/*
+margin-right:8px;
+*/
+}
+
+/*
+.device button{
+    
+ flex:0 0 auto;  lås Toggle-knappen 
+}*/
+
+button,input{ /* sliders och knappar reagerar snabbare på touch */
+touch-action:manipulation;
+}
+
+.device.offline{
+opacity:0.4;
+filter:grayscale(0.7);
+}
+
+.device.offline button{
+pointer-events:none;
+}
+
+.device.offline button,
+.device.offline input{
+pointer-events:none;
+}
+
+.deviceName .offlineIcon{
+color:red;
+margin-left:4px;
+}
+
+.device.offline input{
+pointer-events:none;
+}
+
+.lastValue{
+opacity:0.6;
+font-style:italic;
+}
+
+/* BAKGRUNDSFÄRG */
+/* Dimmrar, Lampor, på/av, Fönster */
+.light.on,
+.switch.on{
+background:#ffd000;
+color:black;
+}
+.light.off,
+.switch.off,
+.device.cover{
+background:#444;
+}
+/* Fönster */
+.device.sensor{
+    background: rgb(3, 115, 16) /* grön */
+}
+
+.sensorRow{
+/* flex:1; */
+white-space:normal;
+opacity:0.9;
+}
+
+button{
+padding:5px 10px;
+}
+
+button.dimmed{
+opacity:0.35;
+filter:grayscale(0.7);
+background:#333;
+color:#aaa;
+cursor:default;
+pointer-events:none;
+}
+
+button.stop{
+background:#c0392b;
+color:white;
+font-weight:bold;
+}
+
+input[type=range]{
+width:120px;
+}
+
+input[type="range"]:disabled{
+opacity:0.6;
+}
+
+.sliderGroup{
+/* håller ihop text från radbrytning */
+display:flex;
+align-items:center;
+gap:6px;
+flex:0 0 auto; /* slider och % behandlas som en fast enhet*/
+white-space:nowrap;
+/* min-width:160px; */
+}
+
+.percent{ /* 0-100% i slidern */
+min-width:40px;
+text-align:right;
+}
+
+.device.link a{
+display:block;
+padding:4px 0;
+}
+
+.connection-lost{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+z-index:999;
+display:none;
+}
+
+/* Mediaspelare */
+.media-player {
+    padding: 10px;
+}
+
+.media-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.media-art {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.media-info {
+    flex: 1;
+}
+
+.media-artist {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.media-outputs {
+    font-size: 0.8em;
+    opacity: 0.6;
+}
+
+.media-controls button {
+    margin: 2px;
+}
+
+.media-volume {
+    margin-top: 8px;
+}
+
+.device.unavailable {
+    opacity: 0.5;
+}
+
+.offlineIcon {
+    color: red;
+    margin-left: 6px;
+    font-size: 0.9em;
+}
+
+.device.unavailable .control {
+    pointer-events: none;
+}
+
+/* history */
+.historyModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.historyModal.hidden {
+    display: none;
+}
+
+.historyContent {
+    background: #111;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+}
+
+.closeBtn {
+    margin-top: 10px;
+}
+
+.deviceName::after {
+    content: " 📈"; /* Visa ikon på klickbar */
+    opacity: 0.6;
+}
+
+/* För felsökning, lägg sist *//*
+.device {
+    outline: 3px solid red !important;
+}
+
+.controls {
+    background: rgb(3, 115, 16) !important;
+}
+
+.deviceName {
+    background: rgb(4, 4, 133) !important;
+}
+*/
+
+.deviceGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.media-player {
+    background: #222;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.media-device {
+    cursor: pointer;
+    white-space: nowrap;
+    color: #888;
+    transition: color 0.15s ease;
+}
+
+.media-device.active {
+    color: white;
+}
+
+/* varje spelare text */
+.media-devices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.media-devices span {
+
+}
+
+.media-title {
+    margin-bottom: 8px; /* testa 6–12px beroende på smak */
+    font-weight: bold;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.media-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.speaker-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.speaker-box {
+    background: #222;
+    padding: 16px;
+    border-radius: 10px;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.speaker-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.speaker-row.new button {
+    opacity: 1;
+}
+
+.speaker-row.saved button {
+    display: none;
+}
+
+.speaker-actions {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.media-devices span {
+    cursor: pointer;
+    margin-right: 8px;
+    white-space: nowrap;
+    color: #888;
+    transition: color 0.15s ease;
+}
+
+.media-devices span.active {
+    color: white;
+}
+
+.media-devices span:not(.active) {
+    color: #888;
+}
+
+.media-player.leader {
+    border-left: 3px solid #4caf50;
+    padding-left: 6px;
+}

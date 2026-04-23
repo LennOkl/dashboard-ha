@@ -1,0 +1,91 @@
+{
+  "ui": {
+    "showHeader": true
+  },
+  "features": {
+    "useHA": true
+  },
+
+  "sections": {
+
+    "Matrum": [
+
+      {
+        "type": "sensor_group1",
+        "name": "Sensor",
+        "entities": [
+          "sensor.tempmatrum_temperatur",
+          "sensor.tempmatrum_luftfuktighet",
+          "sensor.tempmatrum_batteri"
+        ]
+      }
+
+    ],
+
+    "Kök": [
+
+      {
+        "type": "sensor_group1",
+        "name": "Sensor skafferi",
+        "entities": [
+          "sensor.tempskafferi_temperatur",
+          "sensor.tempskafferi_luftfuktighet",
+          "sensor.tempskafferi_batteri"
+        ]
+      }
+
+    ],
+    
+    "Grönrum": [
+      {
+        "type": "cover",
+        "name": "Fönster 1",
+        "entities": [
+          "cover.shellyplus2pm_ccdba7cdae2c"
+        ]
+      },
+      {
+        "type": "cover",
+        "name": "Fönster 2",
+        "entities": [
+          "cover.shellyplus2pm_ccdba7cecc80"
+        ]
+      },
+      {
+        "type": "sensor_group1",
+        "name": "Utetemperatur",
+        "entities": [
+          "sensor.shellyplus2pm_ccdba7cdae2c_temperatur_4"
+        ]
+      },
+      {
+        "type": "sensor_group1",
+        "name": "Temp 1m",
+        "entities": [
+          "sensor.shellyplus2pm_ccdba7cdae2c_temperatur_3"
+        ]
+      },
+      {
+        "type": "sensor_group1",
+        "name": "Temp 2m",
+        "entities": [
+          "sensor.shellyplus2pm_ccdba7cdae2c_temperatur_2"
+        ]
+      }
+    ],
+    "Tvättstuga": [
+      
+      {
+        "type": "sensor_group1",
+        "name": "Sensor",
+        "entities": [
+          "sensor.temptvattstuga_temperatur",
+          "sensor.temptvattstuga_luftfuktighet",
+          "sensor.temptvattstuga_batteri"
+        ]
+      }
+
+    ]
+
+  }
+}

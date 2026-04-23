@@ -1,0 +1,157 @@
+/* Header */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: #111;
+  color: #fff;
+  padding: 15px 10px;
+
+  transition:
+    padding 0.5s ease,
+    font-size 0.5s ease;
+}
+
+#header-DISABLED{
+transition: padding 0.15s ease, font-size 0.15s ease; /* krymper vid scroll*/
+position:sticky;
+top:0;
+display:grid;
+grid-template-columns:1fr auto;
+align-items:start;
+gap:10px 20px;
+padding:10px 20px;
+background:#000;
+z-index:1000;
+overflow:hidden;
+touch-action:none;
+-webkit-user-select:none;
+user-select:none;
+-webkit-touch-callout:none;
+}
+
+/* krymper vid scroll*/
+#header-DISABLED.compact{
+padding:4px 20px;
+}
+#header-DISABLED.compact .headerTitle{
+font-size:0.9em;
+}
+
+/* När man scrollat */
+#header.headerSmall {
+  padding: 5px 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+}
+
+header button:hover{
+background:#555;
+}
+
+header button:active{
+background:#777;
+}
+
+.headerNav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Standard (alla) */
+.headerButton {
+  color: #6ec1ff;
+  text-decoration: none;
+  font-size: 1em;
+  transition: all 0.25s ease;
+}
+
+/* Aktiv sida */
+.headerButton.active {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.3em;
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Krymp text vid scroll */
+#header.headerSmall .headerButton {
+  font-size: 0.9em;
+}
+
+#header.headerSmall .headerButton.active {
+  font-size: 1.1em;
+}
+
+/* Hover */
+.headerButton:hover {
+  color: #ffffff;
+}
+
+.headerStatus{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.headerNav{
+display:flex;
+flex-wrap:wrap;
+gap:10px 20px;
+}
+.headerNav > *:not(:first-child){
+margin-left:7px;
+}
+
+.headerTitle{
+font-size:22px;
+font-weight:bold;
+}
+
+.headerButton{
+color:#9cf;
+text-decoration:none;
+}
+
+.headerButton:hover{
+text-decoration:underline;
+}
+
+.haStatus{
+font-weight:bold;
+align-self:start;
+}
+
+.haStatus.online{
+color:#0f0;
+}
+
+.haStatus.offline{
+color:#f33;
+}
+
+/* LOCKED ram runt varje section */
+.section.unlocked {
+    outline: 6px solid #00c853;
+    outline-offset: -2px;
+}
+.locked .control {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* LÄNKAR */
+a{ /* grundfärg */
+color:#8ecbff;      /* ljusblå */
+text-decoration:none;
+}
+a:hover{
+color:#b8e0ff;
+text-decoration:underline;
+}
+a:active{
+color:#ffffff;
+}

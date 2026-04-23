@@ -1,0 +1,15 @@
+.deviceRight input[type="range"] {
+    width: 50px !important;
+}
+
+.device {
+    outline: 3px solid red !important;
+}
+
+.deviceRight {
+    background: yellow !important;
+}
+
+.deviceName {
+    background: blue !important;
+}

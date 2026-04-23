@@ -1,0 +1,35 @@
+{
+  "ui": {
+    "showHeader": true
+  },
+  "features": {
+    "useHA": true
+  },
+
+  "sections": {
+
+    "Aktiva spelare": [
+      {
+        "type": "media_players"
+      }
+    ],     
+    "Start media": [
+      {
+        "type": "media_selector"
+      }
+    ]
+
+  },
+
+  "media": {
+    "sources": [
+      { "id": "p1", "name": "P1", "type": "radio", "url": "https://sverigesradio.se/topsy/direkt/132-hi.mp3" },
+      { "id": "jazz", "name": "Jazz", "type": "playlist" }
+    ],
+
+    "outputs": [
+      { "entity": "media_player.kitchen", "name": "Kitchen" },
+      { "entity": "media_player.livingroom", "name": "Livingroom" }
+    ]
+  }
+}

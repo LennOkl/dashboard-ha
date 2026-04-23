@@ -1,0 +1,74 @@
+
+
+Vi tar den här i mellan, för den irriterar mig mycket just nu. Det finns ingen titel på spelarna utan det står "Ingen media"
+
+        // =========================
+        // 🔵 UPDATE
+        // =========================
+
+        const title =
+            leader.attributes?.media_title ||
+            leader.attributes?.app_name ||
+            leader.attributes?.friendly_name ||
+            "Ingen media";
+
+        const subtitle =
+            leader.attributes?.media_artist || "";
+
+        titleEl.textContent = subtitle
+            ? `${title} – ${subtitle}`
+            : title;
+            
+        log2("ATTR:", leader.attributes);
+
+        // 🔊 DEVICES (ALLA visas!)
+        devicesEl.innerHTML = "";
+
+        group.players
+            .filter(p =>
+                !Array.isArray(p.attributes?.group_members) ||
+                p.attributes.group_members.length <= 1
+            )
+            .forEach(p => {
+                
+                // Spelarens innehåll (text, iconer, etc)
+                const name = p.attributes?.friendly_name;
+                if (!name) return;
+
+                const el = document.createElement("span");
+                el.textContent = name;
+                
+                // 🔥 bättre koppling (slipper find())
+                el.dataset.entity = p.entity_id;
+
+                el.className = "media-device";
+                
+                // 🎨 initial färg
+                const isSelected = row._selected.has(p.entity_id);
+                //el.style.color = isSelected ? "white" : "#888";
+                el.classList.toggle("active", isSelected);
+
+                // =========================
+                // 🧠 CLICK HANDLER
+                // =========================
+                el.onclick = () => {
+
+                    handleSpeakerSelection(
+                        row._selected,
+                        leader.entity_id,
+                        p.entity_id,
+                        actions
+                    );
+
+                    // 🔊 uppdatera slider direkt
+                    updateSliderFromSelection(row, group);
+
+                    // 🔄 uppdatera färger
+                    devicesEl.querySelectorAll("span").forEach(span => {
+                        const id = span.dataset.entity;
+                        span.classList.toggle("active", row._selected.has(id));
+                    });
+                };
+
+                devicesEl.appendChild(el);
+            });

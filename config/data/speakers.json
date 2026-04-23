@@ -1,0 +1,6 @@
+{
+  "speakers": [
+    { "id": "media_player.kok", "name": "Kök" },
+    { "id": "media_player.vardagsrum", "name": "Vardagsrum" }
+  ]
+}

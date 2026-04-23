@@ -1,0 +1,10 @@
+{
+  "core": "dashboard.json",
+  "title": "Hem",
+  "pages": [
+    { "name": "Hem", "file": "Hem.json" },
+    { "name": "Belysning", "file": "Belysning.json" },
+    { "name": "Teknik", "file": "Teknik.json" },
+    { "name": "Media", "file": "Media.json" }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "ui": {
+    "showHeader": true
+  },
+  "features": {
+    "useHA": true
+  },
+
+  "sections": {
+
+    "Matrum": [
+
+{
+        "type": "dimmer",
+        "name": "Golvlampan",
+        "entities": [
+          "light.shellydimmer2_c45bbe472e41"
+        ]
+      },
+      {
+        "type": "dimmer",
+        "name": "Stenen",
+        "entities": [
+          "light.shellydimmer2_98cdac0d0356"
+        ]
+      },
+      {
+        "type": "sensor_group1",
+        "name": "Sensor",
+        "entities": [
+          "sensor.tempmatrum_temperatur",
+          "sensor.tempmatrum_luftfuktighet",
+          "sensor.tempmatrum_batteri"
+        ]
+      }
+    ],
+    
+    "TV-rum": [
+
+      {
+        "type": "switch",
+        "name": "Hörnblomman",
+        "entities": [
+          "switch.mini1g3"
+        ]
+      },
+
+      {
+        "type": "switch",
+        "name": "Läslampan",
+        "entities": [
+          "switch.shelly1mini_6055f998925c"
+        ]
+      }
+      
+    ],
+    
+    "Grönrum & Ute": [
+
+      {
+        "type": "sensor_group1",
+        "name": "Utetemperatur",
+        "entities": [
+          "sensor.shellyplus2pm_ccdba7cdae2c_temperatur_4"
+        ]
+      },
+      {
+        "type": "sensor_group1",
+        "name": "Temp 1m",
+        "entities": [
+          "sensor.shellyplus2pm_ccdba7cdae2c_temperatur_3"
+        ]
+      },
+      {
+        "type": "sensor_group1",
+        "name": "Temp 2m",
+        "entities": [
+          "sensor.shellyplus2pm_ccdba7cdae2c_temperatur_2"
+        ]
+      }
+      
+    ]
+
+  }
+}
